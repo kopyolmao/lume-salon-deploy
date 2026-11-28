@@ -1,0 +1,38 @@
+#-------------------------
+# CodeIgniter
+#-------------------------
+/vendor/
+/node_modules/
+/writable/cache/*
+!/writable/cache/index.html
+/writable/debugbar/*
+!/writable/debugbar/index.html
+/writable/logs/*
+!/writable/logs/index.html
+/writable/session/*
+!/writable/session/index.html
+/writable/uploads/*
+!/writable/uploads/index.html
+/writable/tests/*
+!/writable/tests/index.html
+
+# PHPUnit cache and logs
+/build/
+
+#-------------------------
+# Environment
+#-------------------------
+# Real secrets live only in .env and are never committed.
+.env
+!.env.example
+
+#-------------------------
+# OS
+#-------------------------
+.DS_Store
+Thumbs.db
+
+# Local secrets and archives
+openrouter.txt
+*.zip
+~$*

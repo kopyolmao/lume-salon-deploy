@@ -1,0 +1,98 @@
+@view-transition {
+  navigation: auto;
+}
+
+.flow-steps {
+  view-transition-name: booking-progress;
+}
+
+.booking-step-content {
+  view-transition-name: booking-step-content;
+}
+
+.page-heading {
+  view-transition-name: booking-heading;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+}
+
+::view-transition-group(booking-progress),
+::view-transition-group(booking-step-content),
+::view-transition-group(booking-heading) {
+  animation-duration: 0.4s;
+  animation-timing-function: cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+::view-transition-old(booking-progress),
+::view-transition-old(booking-step-content),
+::view-transition-old(booking-heading) {
+  animation: booking-step-out 0.2s ease both;
+}
+
+::view-transition-new(booking-progress),
+::view-transition-new(booking-step-content),
+::view-transition-new(booking-heading) {
+  animation: booking-step-in 0.34s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+
+@keyframes booking-step-out {
+  to {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes booking-step-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+/* Full-page fallback for browsers without cross-document view transitions. */
+.booking-step-content.booking-enter,
+.flow-steps.booking-enter,
+.page-heading.booking-enter {
+  animation: booking-fallback-in 0.34s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+
+.booking-step-content.booking-leave,
+.flow-steps.booking-leave,
+.page-heading.booking-leave {
+  animation: booking-fallback-out 0.18s ease both;
+  pointer-events: none;
+}
+
+@keyframes booking-fallback-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+@keyframes booking-fallback-out {
+  to {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+
+  .booking-step-content.booking-enter,
+  .flow-steps.booking-enter,
+  .page-heading.booking-enter,
+  .booking-step-content.booking-leave,
+  .flow-steps.booking-leave,
+  .page-heading.booking-leave {
+    animation: none !important;
+  }
+}
